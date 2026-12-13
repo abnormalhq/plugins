@@ -1,0 +1,11 @@
+interface:
+  display_name: "DNS Diagnostics"
+  short_description: "Check mail DNS records and transport security"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "abnormal_mail"
+      description: "Abnormal Mail workspace management"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"

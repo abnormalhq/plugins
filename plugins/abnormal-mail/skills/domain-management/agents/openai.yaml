@@ -1,0 +1,11 @@
+interface:
+  display_name: "Domain Management"
+  short_description: "Inventory domains and verify domain ownership"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "abnormal_mail"
+      description: "Abnormal Mail workspace management"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"

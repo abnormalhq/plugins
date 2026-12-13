@@ -1,0 +1,11 @@
+interface:
+  display_name: "Email Tracing"
+  short_description: "Follow a message through queues and delivery attempts"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "abnormal_mail"
+      description: "Abnormal Mail workspace management"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"

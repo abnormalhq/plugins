@@ -1,0 +1,16 @@
+{
+  "name": "abnormalhq",
+  "owner": {
+    "name": "AbnormalHQ",
+    "url": "https://abnormalhq.com"
+  },
+  "description": "AbnormalHQ plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "abnormal-mail",
+      "source": "./plugins/abnormal-mail",
+      "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and review workspace access.",
+      "category": "productivity"
+    }
+  ]
+}

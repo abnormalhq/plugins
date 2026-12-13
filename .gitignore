@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+.codex/
+.claude/
+node_modules/
+dist/
+*.zip

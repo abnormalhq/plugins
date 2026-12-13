@@ -1,0 +1,11 @@
+interface:
+  display_name: "Mailbox Management"
+  short_description: "Manage user mailboxes, quotas and recovery"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "abnormal_mail"
+      description: "Abnormal Mail workspace management"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"

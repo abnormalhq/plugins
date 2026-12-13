@@ -1,0 +1,20 @@
+{
+  "name": "abnormalhq",
+  "interface": {
+    "displayName": "AbnormalHQ"
+  },
+  "plugins": [
+    {
+      "name": "abnormal-mail",
+      "source": {
+        "source": "local",
+        "path": "./plugins/abnormal-mail"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

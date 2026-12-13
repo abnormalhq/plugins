@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "abnormal_mail": {
+      "type": "http",
+      "url": "https://console.abnormalhq.com/api/mcp"
+    }
+  }
+}

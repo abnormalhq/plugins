@@ -1,0 +1,11 @@
+interface:
+  display_name: "Workspace Report"
+  short_description: "Summarize mail traffic, API usage and admin activity"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "abnormal_mail"
+      description: "Abnormal Mail workspace management"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"

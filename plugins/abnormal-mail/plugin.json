@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "abnormal-mail",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and review workspace access.",
+  "author": {
+    "name": "AbnormalHQ",
+    "url": "https://abnormalhq.com"
+  },
+  "homepage": "https://developers.abnormalhq.com/guides/mcp/",
+  "repository": "https://github.com/abnormalhq/plugins",
+  "keywords": ["email", "domains", "dns", "mailboxes", "deliverability"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Abnormal Mail",
+        "shortDescription": "Manage domains, mailboxes and delivery in Abnormal Mail",
+        "longDescription": "Check DNS records, trace a message, review forwarding rules or summarize workspace activity. Connect your workspace through OAuth and choose which operations to allow.",
+        "developerName": "AbnormalHQ",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://abnormalhq.com",
+        "privacyPolicyURL": "https://abnormalhq.com/privacy/",
+        "termsOfServiceURL": "https://abnormalhq.com/terms/",
+        "defaultPrompt": [
+          "List my Abnormal Mail domains and group them by suffix.",
+          "Check DNS for one of my mail domains and explain any failures.",
+          "Summarize last week's mail activity and flag gaps in the data."
+        ],
+        "brandColor": "#0F233D",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Security Audit"
+  short_description: "Review workspace access, SSO and API key permissions"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "abnormal_mail"
+      description: "Abnormal Mail workspace management"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"

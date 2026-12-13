@@ -1,0 +1,20 @@
+{
+  "name": "abnormal-mail",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and review workspace access.",
+  "author": {
+    "name": "AbnormalHQ",
+    "url": "https://abnormalhq.com"
+  },
+  "homepage": "https://developers.abnormalhq.com/guides/mcp/",
+  "repository": "https://github.com/abnormalhq/plugins",
+  "keywords": [
+    "email",
+    "domains",
+    "dns",
+    "mailboxes",
+    "deliverability"
+  ],
+  "privacyPolicyUrl": "https://abnormalhq.com/privacy/"
+}
