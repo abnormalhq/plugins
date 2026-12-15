@@ -1,22 +1,22 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "abnormal-mail",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
-  "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and review workspace access.",
+  "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and webhook failures, and review workspace access.",
   "author": {
     "name": "AbnormalHQ",
     "url": "https://abnormalhq.com"
   },
   "homepage": "https://developers.abnormalhq.com/guides/mcp/",
   "repository": "https://github.com/abnormalhq/plugins",
-  "keywords": ["email", "domains", "dns", "mailboxes", "deliverability"],
+  "keywords": ["email", "domains", "dns", "mailboxes", "deliverability", "webhooks"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Abnormal Mail",
         "shortDescription": "Manage domains, mailboxes and delivery in Abnormal Mail",
-        "longDescription": "Check DNS records, trace a message, review forwarding rules or summarize workspace activity. Connect your workspace through OAuth and choose which operations to allow.",
+        "longDescription": "Check DNS records, trace a message, diagnose webhook retries, review forwarding rules or summarize workspace activity. Connect your workspace through OAuth and choose which operations to allow.",
         "developerName": "AbnormalHQ",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],

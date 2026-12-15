@@ -4,7 +4,7 @@ Install either plugin in Codex or Claude Code.
 
 | Plugin | Skills and connection |
 | --- | --- |
-| [Abnormal Mail](./plugins/abnormal-mail/) | Eight skills for managing domains and mailboxes, troubleshooting delivery and reviewing workspace access through the hosted Mail MCP server. |
+| [Abnormal Mail](./plugins/abnormal-mail/) | Nine skills for managing domains and mailboxes, troubleshooting delivery and webhook failures, and reviewing workspace access through the hosted Mail MCP server. |
 | [Doppel](./plugins/doppel/) | Three skills for managing local profiles, connecting Playwright and adjusting privacy in individual Doppel Browser windows. A bundled MCP server connects to the profile manager on your Mac. |
 
 ## Install in Codex
@@ -56,7 +56,7 @@ Each plugin lives in `plugins/<name>/`. The [Codex catalog](./.agents/plugins/ma
 
 Doppel uses the Codex compatibility manifest so its server can receive `DOPPEL_API_KEY` and `DOPPEL_API_PORT` through `env_vars`. Keep the two client manifest versions in sync for each plugin.
 
-With Node.js 24, Codex and Claude Code on your path, run both checks from the repository root. They use a mock Local API and temporary client configurations. No workspace sign-in or Doppel key is needed.
+Use Node.js 24 and the Codex and Claude Code versions in the [marketplace workflow](.github/workflows/check.yml). Older Codex builds may reject the isolated profile’s `mcp_oauth_credentials_store = "disabled"` setting. Run both checks from the repository root. They use a mock Local API and temporary client configurations. No workspace sign-in or Doppel key is needed.
 
 ```sh
 node --test scripts/doppel-mcp.test.mjs

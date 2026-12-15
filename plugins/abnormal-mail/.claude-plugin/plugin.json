@@ -1,8 +1,8 @@
 {
   "name": "abnormal-mail",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
-  "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and review workspace access.",
+  "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and webhook failures, and review workspace access.",
   "author": {
     "name": "AbnormalHQ",
     "url": "https://abnormalhq.com"
@@ -14,7 +14,8 @@
     "domains",
     "dns",
     "mailboxes",
-    "deliverability"
+    "deliverability",
+    "webhooks"
   ],
   "privacyPolicyUrl": "https://abnormalhq.com/privacy/"
 }
