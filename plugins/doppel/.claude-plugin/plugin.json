@@ -1,0 +1,23 @@
+{
+  "name": "doppel",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Manage local Doppel profiles, connect to a running browser and adjust privacy in individual Doppel Browser windows.",
+  "author": {
+    "name": "AbnormalHQ",
+    "url": "https://abnormalhq.com"
+  },
+  "homepage": "https://github.com/abnormalhq/plugins/tree/main/plugins/doppel",
+  "repository": "https://github.com/abnormalhq/plugins",
+  "keywords": [
+    "doppel",
+    "browser",
+    "profiles",
+    "cdp",
+    "privacy"
+  ],
+  "privacyPolicyUrl": "https://abnormalhq.com/privacy/",
+  "network": {
+    "hosts": ["127.0.0.1"]
+  }
+}

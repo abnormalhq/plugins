@@ -1,28 +1,41 @@
 # AbnormalHQ plugins
 
-Install [Abnormal Mail](./plugins/abnormal-mail/) in Codex or Claude Code. The plugin connects to the hosted Mail MCP server and includes eight skills for managing domains and mailboxes, troubleshooting delivery and reviewing workspace access.
+Install either plugin in Codex or Claude Code.
+
+| Plugin | Skills and connection |
+| --- | --- |
+| [Abnormal Mail](./plugins/abnormal-mail/) | Eight skills for managing domains and mailboxes, troubleshooting delivery and reviewing workspace access through the hosted Mail MCP server. |
+| [Doppel](./plugins/doppel/) | Three skills for managing local profiles, connecting Playwright and adjusting privacy in individual Doppel Browser windows. A bundled MCP server connects to the profile manager on your Mac. |
 
 ## Install in Codex
 
-Run these commands in a terminal with the Codex CLI installed.
+Add the marketplace once with `codex plugin marketplace add abnormalhq/plugins`. Choose the installation command for your plugin.
 
-```sh
-codex plugin marketplace add abnormalhq/plugins
-codex plugin add abnormal-mail@abnormalhq
-```
+| Plugin | Command |
+| --- | --- |
+| Abnormal Mail | `codex plugin add abnormal-mail@abnormalhq` |
+| Doppel | `codex plugin add doppel@abnormalhq` |
 
-Start a new session. If the server needs authentication, choose **Authenticate** in MCP settings or run `codex mcp login abnormal_mail`. Run `codex mcp list` to check the connection.
+Start a new session after setup. Run `codex mcp list` to check the configured servers.
 
 ## Install in Claude Code
 
-```sh
-claude plugin marketplace add abnormalhq/plugins
-claude plugin install abnormal-mail@abnormalhq
-```
+Add the marketplace once with `claude plugin marketplace add abnormalhq/plugins`. Choose the installation command for your plugin.
 
-Start a new session. Open `/mcp`, select the Abnormal Mail server and authenticate. Run `claude plugin details abnormal-mail@abnormalhq` to check the installed skills and server.
+| Plugin | Command |
+| --- | --- |
+| Abnormal Mail | `claude plugin install abnormal-mail@abnormalhq` |
+| Doppel | `claude plugin install doppel@abnormalhq` |
 
-## Connect a workspace
+Start a new session after setup and open `/mcp` to check the connection.
+
+## Connect Doppel
+
+Follow the [Doppel setup guide](./plugins/doppel/README.md#connect-the-local-profile-manager) to enable the Local API and start the client with Node.js 20+ and `DOPPEL_API_KEY` in its environment. The [window privacy guide](./plugins/doppel/skills/window-privacy/SKILL.md) works without an API key.
+
+## Connect an Abnormal Mail workspace
+
+In Codex, choose **Authenticate** in MCP settings or run `codex mcp login abnormal_mail`. In Claude Code, open `/mcp`, select the Abnormal Mail server and authenticate.
 
 Sign in as a workspace admin at [console.abnormalhq.com](https://console.abnormalhq.com). Check the workspace and permissions on the OAuth consent page. For an initial test, choose custom permissions and grant domains read access only. Try this request in either client.
 
@@ -36,12 +49,19 @@ See the [skill guide](./plugins/abnormal-mail/README.md) for sample requests, re
 
 Each plugin lives in `plugins/<name>/`. The [Codex catalog](./.agents/plugins/marketplace.json) and [Claude Code catalog](./.claude-plugin/marketplace.json) both point to that directory. Both clients load the same `skills/<name>/SKILL.md` files.
 
-| Client | Manifest | Remote MCP connection |
+| Client | Abnormal Mail (remote) | Doppel (local) |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/plugins/build/plugins) | `plugin.json` | `mcp.json` with `streamable-http` |
-| [Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace) | `.claude-plugin/plugin.json` | `.mcp.json` with `http` |
+| [Codex](https://developers.openai.com/plugins/build/plugins) | `plugin.json` and `mcp.json` with `streamable-http` | `.codex-plugin/plugin.json` and `mcp.json` with `stdio` |
+| [Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace) | `.claude-plugin/plugin.json` and `.mcp.json` with `http` | `.claude-plugin/plugin.json` and `.mcp.json` with `stdio` |
 
-Keep the two manifest versions in sync when releasing changes. With Node.js 24, Codex and Claude Code on your path, run `node scripts/check.mjs` from the repository root. It validates both catalogs and installs the plugin into temporary configuration directories. No workspace sign-in is needed.
+Doppel uses the Codex compatibility manifest so its server can receive `DOPPEL_API_KEY` and `DOPPEL_API_PORT` through `env_vars`. Keep the two client manifest versions in sync for each plugin.
+
+With Node.js 24, Codex and Claude Code on your path, run both checks from the repository root. They use a mock Local API and temporary client configurations. No workspace sign-in or Doppel key is needed.
+
+```sh
+node --test scripts/doppel-mcp.test.mjs
+node scripts/check.mjs
+```
 
 Keep exports, credentials, session files and customer examples out of plugin packages and bug reports.
 

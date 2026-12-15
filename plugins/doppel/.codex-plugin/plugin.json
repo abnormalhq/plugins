@@ -1,0 +1,34 @@
+{
+  "name": "doppel",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Manage local Doppel profiles, connect to a running browser and adjust privacy in individual Doppel Browser windows.",
+  "author": {
+    "name": "AbnormalHQ",
+    "url": "https://abnormalhq.com"
+  },
+  "homepage": "https://github.com/abnormalhq/plugins/tree/main/plugins/doppel",
+  "repository": "https://github.com/abnormalhq/plugins",
+  "keywords": ["doppel", "browser", "profiles", "cdp", "privacy"],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Doppel",
+    "shortDescription": "Manage Doppel profiles and connect to local browsers",
+    "longDescription": "Check the Local API, find a profile, start or stop a browser and connect an automation client to the existing session. Follow the window privacy guide to adjust permissions, third-party cookies and Do Not Track in Doppel Browser.",
+    "developerName": "AbnormalHQ",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://abnormalhq.com",
+    "privacyPolicyURL": "https://abnormalhq.com/privacy/",
+    "termsOfServiceURL": "https://abnormalhq.com/terms/",
+    "defaultPrompt": [
+      "Count running Doppel profiles in my QA group.",
+      "Help me connect Playwright to my running Doppel profile.",
+      "How can I block third-party cookies in just this window?"
+    ],
+    "brandColor": "#0F233D",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

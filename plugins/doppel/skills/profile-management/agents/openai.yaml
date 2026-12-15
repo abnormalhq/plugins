@@ -1,0 +1,10 @@
+interface:
+  display_name: "Doppel Profile Management"
+  short_description: "Find, create, open and close local Doppel profiles"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "doppel"
+      description: "Doppel local profile management"
+      transport: "stdio"

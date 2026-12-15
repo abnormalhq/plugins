@@ -11,6 +11,12 @@
       "source": "./plugins/abnormal-mail",
       "description": "Manage Abnormal Mail domains and mailboxes, diagnose delivery and review workspace access.",
       "category": "productivity"
+    },
+    {
+      "name": "doppel",
+      "source": "./plugins/doppel",
+      "description": "Manage local Doppel profiles, connect to a running browser and adjust privacy in individual Doppel Browser windows.",
+      "category": "development"
     }
   ]
 }

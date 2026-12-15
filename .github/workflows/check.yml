@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Test Doppel MCP against a mock Local API
+        run: node --test scripts/doppel-mcp.test.mjs
       - name: Install client CLIs
         run: npm install --global --allow-scripts=@anthropic-ai/claude-code @openai/codex@0.177.4 @anthropic-ai/claude-code@2.1.345
       - name: Validate catalogs and install into clean profiles

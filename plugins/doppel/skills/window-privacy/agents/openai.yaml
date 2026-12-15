@@ -1,0 +1,3 @@
+interface:
+  display_name: "Doppel Window Privacy"
+  short_description: "Set permissions, third-party cookies and Do Not Track per window"
