@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "doppel": {
+      "type": "stdio",
+      "command": "node",
+      "cwd": "./scripts",
+      "args": ["mcp.mjs"],
+      "env_vars": ["DOPPEL_API_KEY", "DOPPEL_API_PORT"],
+      "tool_timeout_sec": 140
+    }
+  }
+}

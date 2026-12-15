@@ -1,0 +1,10 @@
+interface:
+  display_name: "Doppel Browser Connection"
+  short_description: "Connect Playwright to a local Doppel profile over CDP"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "doppel"
+      description: "Doppel local profile management"
+      transport: "stdio"
