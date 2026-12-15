@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -35,7 +35,8 @@ assert.deepEqual(JSON.parse(read(path + "/.mcp.json")).mcpServers, {
 });
 
 // Install from outside the checkout so repository discovery cannot mask a broken catalog.
-const sandbox = mkdtempSync(join(tmpdir(), "abnormal-marketplace-"));
+// Codex refuses to create helper binaries when CODEX_HOME is under the system temp directory.
+const sandbox = mkdtempSync(join(homedir(), ".abnormal-marketplace-"));
 const env = {
   ...process.env,
   CODEX_HOME: join(sandbox, "codex"),
