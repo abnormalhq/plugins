@@ -21,6 +21,6 @@ jobs:
         with:
           node-version: 24
       - name: Install client CLIs
-        run: npm install --global @openai/codex@0.177.4 @anthropic-ai/claude-code@2.1.345
+        run: npm install --global --allow-scripts=@anthropic-ai/claude-code @openai/codex@0.177.4 @anthropic-ai/claude-code@2.1.345
       - name: Validate catalogs and install into clean profiles
         run: node scripts/check.mjs
