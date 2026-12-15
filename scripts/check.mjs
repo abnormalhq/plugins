@@ -13,7 +13,7 @@ const plugins = [
     manifest: "plugin.json",
     skills: [
       "deliverability", "dns-diagnostics", "domain-management", "email-tracing",
-      "forwarding-audit", "mailbox-management", "security-audit", "workspace-report",
+      "forwarding-audit", "mailbox-management", "security-audit", "webhook-diagnostics", "workspace-report",
     ],
     server: "abnormal_mail",
     codex: { type: "streamable-http", url: endpoint },
@@ -37,13 +37,24 @@ function checkManifests(path, plugin) {
   const manifest = read(plugin.manifest);
   const claude = read(".claude-plugin/plugin.json");
   assert.equal(manifest.name, plugin.name);
-  for (const key of ["name", "version", "description", "license", "homepage", "repository"]) {
+  for (const key of ["name", "version", "description", "license", "homepage", "repository", "keywords"]) {
     assert.ok(manifest[key], key);
     assert.deepEqual(claude[key], manifest[key], key);
   }
   assert.deepEqual(readFileSync(join(path, "LICENSE")), readFileSync(join(root, "LICENSE")));
   assert.deepEqual(read("mcp.json").mcpServers, { [plugin.server]: plugin.codex });
   assert.deepEqual(read(".mcp.json").mcpServers, { [plugin.server]: plugin.claude });
+  const guide = readFileSync(join(path, "README.md"), "utf8");
+  for (const name of plugin.skills) {
+    assert.ok(guide.includes(`(skills/${name}/SKILL.md)`), `Missing guide entry for ${name}`);
+  }
+  if (plugin.name === "abnormal-mail") {
+    const diagnostics = readFileSync(join(path, "skills/webhook-diagnostics/SKILL.md"), "utf8");
+    for (const item of ["listWebhooks", "getWebhook", "listWebhookDeliveries", "webhooks:read"]) {
+      assert.ok(diagnostics.includes("`" + item + "`"), `Missing webhook read contract for ${item}`);
+    }
+    assert.doesNotMatch(diagnostics, /webhooks:write|(?:create|update|delete|test|redeliver)Webhook/);
+  }
   return manifest.version;
 }
 

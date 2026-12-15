@@ -1,0 +1,11 @@
+interface:
+  display_name: "Webhook Diagnostics"
+  short_description: "Check webhook failures, delays and retries"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "abnormal_mail"
+      description: "Abnormal Mail workspace management"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"
