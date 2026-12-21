@@ -1,6 +1,6 @@
 {
   "name": "doppel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "description": "Manage local Doppel profiles, connect to a running browser and adjust privacy in individual Doppel Browser windows.",
   "author": {

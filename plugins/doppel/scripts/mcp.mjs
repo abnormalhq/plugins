@@ -68,10 +68,12 @@ async function profileRequest(id, action, body) {
 // Select scalar fields explicitly. Do not pass through future API additions or nested objects.
 function pick(data, fields) {
   if (!isObject(data)) throw new ToolError("invalid_response");
-  return Object.fromEntries(fields.filter((field) => {
+  const result = {};
+  for (const field of fields) {
     const value = data[field];
-    return value === null || ["string", "boolean", "number"].includes(typeof value);
-  }).map((field) => [field, data[field]]));
+    if (value === null || ["string", "boolean", "number"].includes(typeof value)) result[field] = value;
+  }
+  return result;
 }
 
 function cdp(data, include) {
@@ -91,9 +93,9 @@ function summary(data, include = false) {
   };
 }
 
-function summaries({ profiles }) {
-  if (!Array.isArray(profiles)) throw new ToolError("invalid_response");
-  return { profiles: profiles.map((profile) => summary(profile)) };
+function list(data, field, project) {
+  if (!Array.isArray(data[field])) throw new ToolError("invalid_response");
+  return { [field]: data[field].map((item) => project(item)) };
 }
 
 const object = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
@@ -155,7 +157,7 @@ const tools = [
     inputSchema: object({ group: string(32) }), annotations: read,
     async run({ group }) {
       const query = group ? "?" + new URLSearchParams({ group }) : "";
-      return summaries(await api("/profiles" + query));
+      return list(await api("/profiles" + query), "profiles", summary);
     },
   },
   {
@@ -176,7 +178,7 @@ const tools = [
   {
     name: "doppel_create_profiles", description: "Create 1–50 saved profiles without opening them. Omitted settings use app defaults.",
     inputSchema: create, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-    run: async (args) => summaries(await api("/profiles", "POST", args)),
+    run: async (args) => list(await api("/profiles", "POST", args), "profiles", summary),
   },
   {
     name: "doppel_start_profile", description: "Open a saved profile with local debugging. Startup can take 120 seconds.",
@@ -198,9 +200,8 @@ const tools = [
     name: "doppel_list_proxies", description: "List proxy pool IDs and cached status without addresses or credentials.",
     inputSchema: object({}), annotations: read,
     async run() {
-      const { proxies } = await api("/proxies");
-      if (!Array.isArray(proxies)) throw new ToolError("invalid_response");
-      return { proxies: proxies.map((item) => pick(item, ["id", "label", "status", "usage", "country", "timezone", "latency_ms"])) };
+      return list(await api("/proxies"), "proxies", (item) =>
+        pick(item, ["id", "label", "status", "usage", "country", "timezone", "latency_ms"]));
     },
   },
 ];
@@ -228,7 +229,7 @@ async function handle(line) {
     case "initialize":
       return send(id, {
         protocolVersion: versions.includes(params.protocolVersion) ? params.protocolVersion : versions[0],
-        capabilities: { tools: {} }, serverInfo: { name: "doppel", version: "1.0.0" },
+        capabilities: { tools: {} }, serverInfo: { name: "doppel", version: "1.0.1" },
       });
     case "ping": return send(id, {});
     case "tools/list": return send(id, { tools: tools.map(({ run, ...spec }) => spec) });
