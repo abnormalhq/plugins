@@ -17,6 +17,12 @@
       "source": "./plugins/doppel",
       "description": "Manage local Doppel profiles, connect to a running browser and adjust privacy in individual Doppel Browser windows.",
       "category": "development"
+    },
+    {
+      "name": "doppel-worker",
+      "description": "Check pages on your own devices in a fresh session or with a browser identity you choose.",
+      "source": "./plugins/doppel-worker",
+      "category": "development"
     }
   ]
 }

@@ -20,6 +20,14 @@ const plugins = [
     claude: { type: "http", url: endpoint },
   },
   {
+    name: "doppel-worker",
+    manifest: "plugin.json",
+    skills: ["browser-tasks"],
+    server: "doppel_worker",
+    codex: { type: "streamable-http", url: endpoint },
+    claude: { type: "http", url: endpoint },
+  },
+  {
     name: "doppel",
     manifest: ".codex-plugin/plugin.json",
     skills: ["browser-connection", "profile-management", "window-privacy"],
