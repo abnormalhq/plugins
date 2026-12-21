@@ -57,9 +57,10 @@ async function fixture(t, env = {}) {
     const { result } = await rpc("tools/call", { name: "doppel_" + name, arguments: args });
     assert.equal(Boolean(result.isError), isError);
     assert.equal(result.content[0].type, "text");
-    assert.ok(!JSON.stringify(result).includes(key));
-    assert.doesNotMatch(JSON.stringify(result), /sensitive-value/);
-    if (!args?.include_cdp) assert.doesNotMatch(JSON.stringify(result), /53127|ws_endpoint|http_endpoint|debug_port/);
+    const serialized = JSON.stringify(result);
+    assert.ok(!serialized.includes(key));
+    assert.doesNotMatch(serialized, /sensitive-value/);
+    if (!args?.include_cdp) assert.doesNotMatch(serialized, /53127|ws_endpoint|http_endpoint|debug_port/);
     return JSON.parse(result.content[0].text);
   }
   return { rpc, call, write, lines, requests, port };
