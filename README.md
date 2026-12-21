@@ -1,11 +1,12 @@
 # AbnormalHQ plugins
 
-Install either plugin in Codex or Claude Code.
+Install a plugin in Codex or Claude Code.
 
 | Plugin | Skills and connection |
 | --- | --- |
 | [Abnormal Mail](./plugins/abnormal-mail/) | Nine skills for managing domains and mailboxes, troubleshooting delivery and webhook failures, and reviewing workspace access through the hosted Mail MCP server. |
 | [Doppel](./plugins/doppel/) | Three skills for managing local profiles, connecting Playwright and adjusting privacy in individual Doppel Browser windows. A bundled MCP server connects to the profile manager on your Mac. |
+| [Doppel Worker](./plugins/doppel-worker/) | Run checks on your own devices through the hosted MCP server. Start fresh or choose a browser identity to reuse a signed-in session. |
 
 ## Install in Codex
 
@@ -15,6 +16,7 @@ Add the marketplace once with `codex plugin marketplace add abnormalhq/plugins`.
 | --- | --- |
 | Abnormal Mail | `codex plugin add abnormal-mail@abnormalhq` |
 | Doppel | `codex plugin add doppel@abnormalhq` |
+| Doppel Worker | `codex plugin add doppel-worker@abnormalhq` |
 
 Start a new session after setup. Run `codex mcp list` to check the configured servers.
 
@@ -26,12 +28,19 @@ Add the marketplace once with `claude plugin marketplace add abnormalhq/plugins`
 | --- | --- |
 | Abnormal Mail | `claude plugin install abnormal-mail@abnormalhq` |
 | Doppel | `claude plugin install doppel@abnormalhq` |
+| Doppel Worker | `claude plugin install doppel-worker@abnormalhq` |
 
 Start a new session after setup and open `/mcp` to check the connection.
 
 ## Connect Doppel
 
 Follow the [Doppel setup guide](./plugins/doppel/README.md#connect-the-local-profile-manager) to enable the Local API and start the client with Node.js 20+ and `DOPPEL_API_KEY` in its environment. The [window privacy guide](./plugins/doppel/skills/window-privacy/SKILL.md) works without an API key.
+
+## Connect a Doppel worker
+
+Register your device in [Console → Doppel](https://console.abnormalhq.com/doppel), then follow the [Doppel Worker guide](./plugins/doppel-worker/README.md). Install Worker 0.5.0 or later with the matching commercial kernel. Start the worker online to activate it and keep it running for agent tasks. Sign in to `doppel_worker` through OAuth and select browser permissions for the same workspace. Keep the device token on the device.
+
+Checks start in a temporary session. To reuse a saved identity, enable API and agent access for that identity in [Doppel → Identities](https://console.abnormalhq.com/doppel#identities). Sign in to the site yourself on the device. Browser permissions grant no access to mail.
 
 ## Connect an Abnormal Mail workspace
 
@@ -49,7 +58,7 @@ See the [skill guide](./plugins/abnormal-mail/README.md) for sample requests, re
 
 Each plugin lives in `plugins/<name>/`. The [Codex catalog](./.agents/plugins/marketplace.json) and [Claude Code catalog](./.claude-plugin/marketplace.json) both point to that directory. Both clients load the same `skills/<name>/SKILL.md` files.
 
-| Client | Abnormal Mail (remote) | Doppel (local) |
+| Client | Abnormal Mail and Doppel Worker (remote) | Doppel (local) |
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/plugins/build/plugins) | `plugin.json` and `mcp.json` with `streamable-http` | `.codex-plugin/plugin.json` and `mcp.json` with `stdio` |
 | [Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace) | `.claude-plugin/plugin.json` and `.mcp.json` with `http` | `.claude-plugin/plugin.json` and `.mcp.json` with `stdio` |

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Doppel Browser Tasks"
+  short_description: "Check pages in a fresh or chosen browser session"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "doppel_worker"
+      description: "Doppel device workers and browser tasks"
+      transport: "streamable_http"
+      url: "https://console.abnormalhq.com/api/mcp"

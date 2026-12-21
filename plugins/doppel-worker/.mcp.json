@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "doppel_worker": {
+      "type": "http",
+      "url": "https://console.abnormalhq.com/api/mcp"
+    }
+  }
+}

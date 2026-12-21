@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "doppel-worker",
+  "version": "1.1.0",
+  "license": "MIT",
+  "description": "Check pages on your own devices in a fresh session or with a browser identity you choose.",
+  "author": {
+    "name": "AbnormalHQ",
+    "url": "https://abnormalhq.com"
+  },
+  "homepage": "https://developers.abnormalhq.com/guides/api-browser-workers/",
+  "repository": "https://github.com/abnormalhq/plugins",
+  "keywords": [
+    "doppel",
+    "browser",
+    "automation",
+    "workers",
+    "testing",
+    "identities"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Doppel Worker",
+        "shortDescription": "Run browser checks on a device you control",
+        "longDescription": "Test a public page in a fresh session or check what different users see after signing in. Choose an identity enabled on your own device and confirm the session and actions before each run. Grant browser permissions through OAuth.",
+        "developerName": "AbnormalHQ",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://abnormalhq.com/doppel/",
+        "privacyPolicyURL": "https://abnormalhq.com/privacy/",
+        "termsOfServiceURL": "https://abnormalhq.com/terms/",
+        "defaultPrompt": [
+          "List my Doppel workers and show which ones are online.",
+          "Show the browser identities enabled on my QA worker.",
+          "Summarize failed browser tasks from my recent runs."
+        ],
+        "brandColor": "#0F233D",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

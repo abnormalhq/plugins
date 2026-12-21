@@ -1,0 +1,21 @@
+{
+  "name": "doppel-worker",
+  "version": "1.1.0",
+  "license": "MIT",
+  "description": "Check pages on your own devices in a fresh session or with a browser identity you choose.",
+  "author": {
+    "name": "AbnormalHQ",
+    "url": "https://abnormalhq.com"
+  },
+  "homepage": "https://developers.abnormalhq.com/guides/api-browser-workers/",
+  "repository": "https://github.com/abnormalhq/plugins",
+  "keywords": [
+    "doppel",
+    "browser",
+    "automation",
+    "workers",
+    "testing",
+    "identities"
+  ],
+  "privacyPolicyUrl": "https://abnormalhq.com/privacy/"
+}
